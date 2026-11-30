@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · No house at this address · Pagewick</title>
+<meta name="description" content="This page does not exist. In Pagewick, every page has a house, except this one.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff1cb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='3' width='18' height='27' rx='9' fill='%23b87579' stroke='%23592a35' stroke-width='2'/%3E%3Ccircle cx='13' cy='11' r='1.6' fill='%23592a35'/%3E%3Ccircle cx='19' cy='11' r='1.6' fill='%23592a35'/%3E%3Ccircle cx='21' cy='19' r='1.4' fill='%23fff1cb'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#fff1cb; --apricot:#f8c9ba; --ink:#592a35; --wax:#b87579;
+  --sage:#a9c9b3; --sky:#fde7c4; --night:#3b1b23; --lamp:#ffd36b;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",sans-serif;
+  --walk:900ms;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{background:var(--apricot)}
+body{
+  margin:0; color:var(--ink); font:16px/1.55 var(--sans);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(89,42,53,.07) 1px, transparent 1.5px) 0 0/14px 14px,
+    var(--apricot);
+  min-height:100vh;
+}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink); outline-offset:3px; border-radius:6px}
+.skip{position:absolute; left:-999px; top:8px; background:var(--ink); color:var(--paper); padding:8px 12px; z-index:10}
+.skip:focus{left:8px}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+.bar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; max-width:1120px; margin:0 auto; padding:14px 16px}
+.brand{font:700 1.25rem/1 var(--serif); text-decoration:none; letter-spacing:.01em}
+.brand small{font:500 .7rem var(--mono); letter-spacing:.12em; text-transform:uppercase; margin-left:6px; opacity:.85}
+.tools{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.langs{display:flex; border:2px solid var(--ink); border-radius:999px; overflow:hidden; background:var(--paper)}
+.langs button{border:0; background:none; color:var(--ink); font:600 .85rem var(--sans); padding:6px 11px; min-height:36px; cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+.chip{border:2px solid var(--ink); background:var(--paper); color:var(--ink); border-radius:999px; font:600 .85rem var(--sans); padding:6px 12px; min-height:36px; cursor:pointer; display:inline-flex; gap:6px; align-items:center}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+
+main{max-width:1120px; margin:0 auto; padding:0 16px 24px; display:grid; gap:18px; grid-template-columns:1fr}
+@media (min-width:900px){
+  main{grid-template-columns:minmax(0,5fr) minmax(0,6fr); align-items:start}
+  .scene{grid-column:2; grid-row:1 / span 2}
+}
+.card{
+  background:var(--paper); border:2px dashed rgba(89,42,53,.55); border-radius:18px;
+  box-shadow:6px 6px 0 var(--wax); padding:20px;
+}
+.kicker{font:600 .72rem var(--mono); letter-spacing:.14em; text-transform:uppercase; margin:0 0 8px; display:flex; align-items:center; gap:10px}
+.stamp{
+  display:inline-grid; place-items:center; width:48px; height:54px; flex:none;
+  background:var(--apricot); color:var(--ink); font:700 .85rem var(--mono); letter-spacing:0; transform:rotate(-6deg);
+  border:4px dotted var(--paper); box-shadow:0 0 0 3px var(--apricot), 2px 3px 0 3px rgba(89,42,53,.25);
+}
+:lang(hi) .kicker,:lang(kn) .kicker{letter-spacing:0; text-transform:none}
+h1{font:700 clamp(1.65rem,5.4vw,2.5rem)/1.12 var(--serif); margin:6px 0 12px}
+h2{font:700 1.25rem/1.2 var(--serif); margin:0 0 4px}
+code,.mono{font-family:var(--mono); font-size:.92em; background:rgba(184,117,121,.18); padding:1px 5px; border-radius:4px; word-break:break-all}
+.explain{font-size:1.05rem; margin:0 0 10px}
+.guess{margin:0 0 14px; padding:10px 12px; background:rgba(169,201,179,.45); border-left:4px solid var(--ink); border-radius:4px}
+.escape{display:flex; flex-wrap:wrap; gap:10px}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:10px 18px; border-radius:12px;
+  border:2px solid var(--ink); background:var(--paper); color:var(--ink); font:700 1rem var(--sans);
+  text-decoration:none; cursor:pointer;
+}
+.btn.primary{background:var(--ink); color:var(--paper); box-shadow:3px 3px 0 var(--wax)}
+.btn:active{transform:translate(2px,2px); box-shadow:none}
+
+/* the "In this town" captions */
+.story .lines{list-style:none; margin:0; padding:0; min-height:9.5em}
+.story li{font:700 1.02rem/1.35 var(--serif); margin:0 0 6px; opacity:.82}
+.story li:last-child{opacity:1; font-size:1.3rem}
+.story li.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:translateY(6px); opacity:0}}
+.story .ctl{display:flex; gap:8px; margin-top:10px}
+.story .ctl button{font-size:.85rem}
+
+/* scene */
+.scene .help{margin:0 0 12px; font-size:.95rem}
+.stage{position:relative; border:2px solid var(--ink); border-radius:14px; overflow:hidden; background:var(--sky); padding-top:46px}
+.sky{position:absolute; inset:0 0 auto 0; height:100%; pointer-events:none}
+.sun{position:absolute; right:18px; top:12px; width:34px; height:34px; border-radius:50%; background:var(--lamp); border:2px solid var(--ink)}
+.cloud{position:absolute; top:14px; width:70px; height:20px; background:#fffaf0; border:2px solid var(--ink); border-radius:20px; animation:drift 38s linear infinite}
+.cloud.c2{top:30px; width:52px; animation-duration:52s; animation-delay:-20s}
+@keyframes drift{from{left:-80px}to{left:105%}}
+.rain{position:absolute; inset:0; display:none}
+.rain i{position:absolute; bottom:-20px; width:3px; height:12px; border-radius:3px; background:#7b93bd; animation:up 2.6s linear infinite}
+@keyframes up{to{transform:translateY(-420px)}}
+.rule-rain .rain{display:block}
+
+.street{list-style:none; margin:0; padding:0 8px; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; position:relative; z-index:1}
+.house{
+  width:100%; border:0; background:none; padding:0 0 4px; cursor:pointer; color:var(--ink);
+  display:flex; flex-direction:column; align-items:center; font:inherit; border-radius:10px;
+}
+.house svg{width:100%; max-width:120px; height:auto; display:block; overflow:visible}
+.house .nm{font:700 .82rem/1.2 var(--sans); margin-top:2px; text-align:center}
+.house .rt{font:500 .72rem var(--mono); opacity:.9}
+.house:hover svg,.house:focus-visible svg{transform:translateY(-3px)}
+.house svg{transition:transform .2s}
+.house .win{fill:#8c6a5f}
+.house.lit .win{fill:var(--lamp)}
+.house.nope svg{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.cat{display:none}
+.rule-cat .cat{display:inline}
+.hand{transform-origin:40px 17px; transform-box:view-box}
+.rule-clock .hand.m{animation:back 6s linear infinite}
+.rule-clock .hand.h{animation:back 72s linear infinite}
+@keyframes back{to{transform:rotate(-360deg)}}
+
+.road{position:relative; height:132px; background:#e9d3a6; border-top:2px solid var(--ink); margin-top:-2px}
+.road::before{content:""; position:absolute; left:0; right:0; top:58px; border-top:3px dashed rgba(89,42,53,.35)}
+.door{
+  position:absolute; left:0; top:14px; width:46px; height:70px; padding:0; border:0; background:none; cursor:pointer;
+  transform-origin:50% 100%; transition:transform var(--walk) cubic-bezier(.45,.05,.3,1); z-index:2;
+}
+.door svg{width:100%; height:100%; display:block; overflow:visible}
+.door .plaque{
+  position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%);
+  background:var(--paper); border:2px solid var(--ink); border-radius:6px; padding:1px 6px;
+  font:600 .72rem var(--mono); white-space:nowrap; max-width:180px; overflow:hidden; text-overflow:ellipsis; transition:opacity .3s;
+}
+.door.inside .plaque{opacity:0}
+.door .legs line{stroke:var(--ink); stroke-width:3; stroke-linecap:round}
+.door.walking .legs .l1{animation:stepA .28s ease-in-out infinite alternate}
+.door.walking .legs .l2{animation:stepA .28s ease-in-out infinite alternate-reverse}
+@keyframes stepA{to{transform:translateY(-4px)}}
+.door.inside .legs{opacity:0}
+.door .lid{animation:blink 4.5s infinite; transform-origin:center; transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.door.hop{animation:hop .4s}
+@keyframes hop{50%{translate:0 -10px}}
+
+.bubble{margin-top:12px; padding:12px 14px; background:var(--paper); border:2px solid var(--ink); border-radius:14px; position:relative}
+.bubble:empty{display:none}
+.housed{
+  display:inline-block; float:right; margin:-4px -2px 6px 10px; padding:4px 10px; transform:rotate(-8deg);
+  border:3px double var(--ink); border-radius:8px; color:var(--ink); font:800 .9rem/1.1 var(--mono); letter-spacing:.12em; text-align:center;
+  animation:slam .45s cubic-bezier(.2,1.6,.4,1);
+}
+.housed small{display:block; font-weight:600; font-size:.66rem; letter-spacing:.06em}
+@keyframes slam{from{transform:rotate(-8deg) scale(2.2); opacity:0}}
+.bubble p{margin:0 0 8px}
+.bubble p:last-child{margin:0}
+.bubble .row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.hint{font-size:.9rem; margin:12px 0 0; opacity:.92}
+footer{max-width:1120px; margin:0 auto; padding:8px 16px 28px; font-size:.88rem}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important}
+  .rain i{bottom:auto; top:var(--y)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#escape" data-t="skip">Skip to the way home</a>
+
+<header class="bar">
+  <a class="brand" href="/">Pagewick <small>est. 404</small></a>
+  <div class="tools">
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
+      <button type="button" data-lang="kn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button>
+    </div>
+    <button type="button" class="chip" id="sound" aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path id="waves" d="M11 5.5q2 2.5 0 5M12.8 4q3.5 4 0 8" stroke="currentColor" fill="none" stroke-width="1.5" opacity=".25"/></svg>
+      <span data-t="soundOff">Sound: off</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="card notice" aria-labelledby="title">
+    <p class="kicker"><span class="stamp" aria-hidden="true">404</span><span data-t="kicker">Pagewick town notice · Error 404</span></p>
+    <h1 id="title" data-t="h1">404 · No house at this address</h1>
+    <p class="explain" id="explain">There is no page at this address on this site. It may have moved, or the link has a typo.</p>
+    <p class="guess" id="guess" hidden></p>
+    <nav class="escape" id="escape" aria-label="Ways out" tabindex="-1">
+      <a class="btn primary" href="/"><span aria-hidden="true">⌂</span> <span data-t="home">Take me home</span></a>
+      <button type="button" class="btn" id="back" hidden><span aria-hidden="true">←</span> <span data-t="back">Go back</span></button>
+    </nav>
+  </section>
+
+  <section class="card story" aria-labelledby="storyH">
+    <h2 id="storyH" class="sr" data-t="storyLabel">The story so far</h2>
+    <ol class="lines" id="lines" aria-hidden="true"></ol>
+    <p class="sr" id="transcript"></p>
+    <div class="ctl">
+      <button type="button" class="chip" id="showAll" data-t="showAll">Show all</button>
+      <button type="button" class="chip" id="replay" data-t="replay">Replay</button>
+    </div>
+  </section>
+
+  <section class="card scene" aria-labelledby="sceneH">
+    <h2 id="sceneH" data-t="sceneH">Help the lost door find a house</h2>
+    <p class="help" data-t="sceneHelp">Choose a house for the door. Tab and Enter work too.</p>
+    <div class="stage" id="stage">
+      <div class="sky" aria-hidden="true">
+        <span class="sun"></span><span class="cloud"></span><span class="cloud c2"></span>
+        <div class="rain" id="rain"></div>
+      </div>
+      <ul class="street" id="street">
+        <li><button type="button" class="house" data-id="home">
+          <svg viewBox="0 0 80 96" aria-hidden="true">
+            <rect x="31" y="6" width="18" height="26" fill="#f8c9ba" stroke="#592a35" stroke-width="2"/>
+            <circle cx="40" cy="17" r="7" fill="#fff1cb" stroke="#592a35" stroke-width="2"/>
+            <line class="hand h" x1="40" y1="17" x2="40" y2="13" stroke="#592a35" stroke-width="2" stroke-linecap="round"/>
+            <line class="hand m" x1="40" y1="17" x2="44" y2="17" stroke="#592a35" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M4 44 L40 26 L76 44 Z" fill="#b87579" stroke="#592a35" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="8" y="44" width="64" height="48" fill="#fff1cb" stroke="#592a35" stroke-width="2"/>
+            <rect class="win" x="14" y="52" width="12" height="12" stroke="#592a35" stroke-width="2"/>
+            <rect class="win" x="54" y="52" width="12" height="12" stroke="#592a35" stroke-width="2"/>
+            <path class="doorway" d="M31 92 V70 a9 9 0 0 1 18 0 V92 Z" fill="#3b1b23" stroke="#592a35" stroke-width="2"/>
+            <g class="cat"><path d="M52 31 l3 -6 l3 5 h4 l3 -5 l3 6 q2 6 -8 7 q-10 -1 -8 -7z" fill="#592a35"/><rect x="54" y="33" width="12" height="2.5" fill="#ffd36b"/></g>
+          </svg>
+          <span class="nm" data-house="home">Town Hall</span><span class="rt">/</span>
+        </button></li>
+        <li><button type="button" class="house" data-id="about">
+          <svg viewBox="0 0 80 96" aria-hidden="true">
+            <rect x="6" y="30" width="68" height="10" fill="#592a35"/>
+            <g stroke="#592a35" stroke-width="1.5"><rect x="10" y="22" width="7" height="8" fill="#a9c9b3"/><rect x="18" y="19" width="6" height="11" fill="#f8c9ba"/><rect x="25" y="23" width="8" height="7" fill="#fff1cb"/><rect x="50" y="20" width="7" height="10" fill="#b87579"/><rect x="58" y="23" width="9" height="7" fill="#a9c9b3"/></g>
+            <rect x="8" y="40" width="64" height="52" fill="#a9c9b3" stroke="#592a35" stroke-width="2"/>
+            <rect class="win" x="14" y="48" width="10" height="16" rx="5" stroke="#592a35" stroke-width="2"/>
+            <rect class="win" x="56" y="48" width="10" height="16" rx="5" stroke="#592a35" stroke-width="2"/>
+            <path class="doorway" d="M31 92 V70 a9 9 0 0 1 18 0 V92 Z" fill="#3b1b23" stroke="#592a35" stroke-width="2"/>
+          </svg>
+          <span class="nm" data-house="about">Library</span><span class="rt">/about/</span>
+        </button></li>
+        <li><button type="button" class="house" data-id="projects">
+          <svg viewBox="0 0 80 96" aria-hidden="true">
+            <rect x="56" y="18" width="9" height="20" fill="#b87579" stroke="#592a35" stroke-width="2"/>
+            <path d="M6 44 L6 32 L28 44 L28 32 L50 44 L50 32 L74 44 Z" fill="#f8c9ba" stroke="#592a35" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="8" y="44" width="64" height="48" fill="#fff1cb" stroke="#592a35" stroke-width="2"/>
+            <rect class="win" x="13" y="52" width="14" height="10" stroke="#592a35" stroke-width="2"/>
+            <rect class="win" x="53" y="52" width="14" height="10" stroke="#592a35" stroke-width="2"/>
+            <circle cx="20" cy="78" r="5" fill="none" stroke="#592a35" stroke-width="2" stroke-dasharray="3 2"/>
+            <path class="doorway" d="M31 92 V68 H49 V92 Z" fill="#3b1b23" stroke="#592a35" stroke-width="2"/>
+          </svg>
+          <span class="nm" data-house="projects">Workshop</span><span class="rt">/projects/</span>
+        </button></li>
+        <li><button type="button" class="house" data-id="contact">
+          <svg viewBox="0 0 80 96" aria-hidden="true">
+            <path d="M4 46 Q40 18 76 46 Z" fill="#592a35" stroke="#592a35" stroke-width="2"/>
+            <rect x="8" y="44" width="64" height="48" fill="#f8c9ba" stroke="#592a35" stroke-width="2"/>
+            <rect x="26" y="48" width="28" height="14" fill="#fff1cb" stroke="#592a35" stroke-width="2"/>
+            <path d="M26 48 L40 57 L54 48" fill="none" stroke="#592a35" stroke-width="2"/>
+            <rect class="win" x="12" y="66" width="10" height="10" stroke="#592a35" stroke-width="2"/>
+            <rect x="60" y="74" width="9" height="12" rx="4" fill="#b87579" stroke="#592a35" stroke-width="2"/>
+            <path class="doorway" d="M31 92 V72 a9 9 0 0 1 18 0 V92 Z" fill="#3b1b23" stroke="#592a35" stroke-width="2"/>
+          </svg>
+          <span class="nm" data-house="contact">Post Office</span><span class="rt">/contact/</span>
+        </button></li>
+      </ul>
+      <div class="road" id="road">
+        <button type="button" class="door" id="door">
+          <svg viewBox="0 0 46 70" aria-hidden="true">
+            <g class="legs"><line class="l1" x1="15" y1="62" x2="13" y2="70"/><line class="l2" x1="31" y1="62" x2="33" y2="70"/></g>
+            <path id="doorShape" d="M3 62 V20 a20 20 0 0 1 40 0 V62 Z" fill="#b87579" stroke="#592a35" stroke-width="2.5"/>
+            <rect x="10" y="28" width="26" height="12" rx="3" fill="none" stroke="#592a35" stroke-width="1.6" opacity=".6"/>
+            <rect x="10" y="44" width="26" height="12" rx="3" fill="none" stroke="#592a35" stroke-width="1.6" opacity=".6"/>
+            <circle cx="17" cy="19" r="3" fill="#592a35"/><circle cx="29" cy="19" r="3" fill="#592a35"/>
+            <rect class="lid" x="13" y="15.5" width="8" height="7" fill="var(--door,#b87579)"/>
+            <rect class="lid" x="25" y="15.5" width="8" height="7" fill="var(--door,#b87579)"/>
+            <path d="M19 25 q4 3 8 0" stroke="#592a35" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="37" cy="44" r="2.6" fill="#ffd36b" stroke="#592a35" stroke-width="1.4"/>
+          </svg>
+          <span class="plaque" id="plaque">/</span>
+        </button>
+      </div>
+    </div>
+    <div class="bubble" id="bubble" role="status"></div>
+    <p class="hint" data-t="hint">Psst. Doors in Pagewick answer when you knock: tap the door three times, or press K.</p>
+  </section>
+</main>
+
+<footer>
+  <span data-t="footer">Pagewick is a tiny made-up town, and this is its HTTP 404 page.</span>
+  <a href="/contact/" data-t="credits">Credits &amp; AI disclosure</a>
+</footer>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- copy, in three languages ---------- */
+const T = {
+  en: {
+    skip:'Skip to the way home', kicker:'Pagewick town notice · Error 404', h1:'404 · No house at this address',
+    explain:'There is no page at {path} on this site. It may have moved, or the link has a typo.',
+    guess:'Did you mean {link}?', home:'Take me home', back:'Go back',
+    storyLabel:'The story so far', showAll:'Show all', replay:'Replay',
+    sceneH:'Help the lost door find a house', sceneHelp:'Choose a house for the door. Tab and Enter work too.',
+    hint:'Psst. Doors in Pagewick answer when you knock: tap the door three times, or press K.',
+    footer:'Pagewick is a tiny made-up town, and this is its HTTP 404 page.', credits:'Credits & AI disclosure',
+    soundOff:'Sound: off', soundOn:'Sound: on',
+    houses:{home:'Town Hall', about:'Library', projects:'Workshop', contact:'Post Office'},
+    lines:['In this town, every page has a house.','In this town, {rule}.','Every door knows exactly where it lives.','Except one.','This door just walked in from {path}.','It walked {n} streets to get here.','Nobody here has ever heard of that address.','Can you help it find a house?'],
+    end:'In this town, nobody stays lost.',
+    rules:['bread is paid for with compliments','it rains upwards','the mayor is a cat, and nobody questions it','the clock tower counts backwards, just to be polite','lost things get a cup of tea before they are returned','pigeons deliver the mail, but only to the wrong house','everyone whispers on Mondays so the houses can sleep in','the streetlights are shy and only glow when you look away'],
+    doorHi:'Hello. I am the door from {path}. Pick a house for me?',
+    wrong:'{house} already has a door. It politely declines.', visit:'Visit {house} anyway',
+    fit:'Click. It fits. {house} had a space for exactly one door.', fitHome:'Click. The Town Hall keeps every unclaimed door.',
+    inside:'Go inside: {route}', reset:'Walk the door back',
+    doorAria:'The lost door from {path}. Press to say hello.', houseAria:'{house}, page {route}',
+    knock:['Knock knock.','Who is there?','404.','404 who?','404-got where I live!'],
+    unknown:'this address'
+  },
+  hi: {
+    skip:'घर के रास्ते पर जाएँ', kicker:'पेजविक कस्बे की सूचना · त्रुटि 404', h1:'404 · इस पते पर कोई घर नहीं',
+    explain:'इस साइट पर {path} नाम का कोई पेज नहीं है। शायद वह कहीं और चला गया, या लिंक में टाइपो है।',
+    guess:'क्या आप {link} ढूँढ रहे थे?', home:'मुझे होम पर ले चलो', back:'वापस जाएँ',
+    storyLabel:'अब तक की कहानी', showAll:'सब दिखाएँ', replay:'फिर से',
+    sceneH:'खोए दरवाज़े को घर ढूँढने में मदद करें', sceneHelp:'दरवाज़े के लिए एक घर चुनें। Tab और Enter भी काम करते हैं।',
+    hint:'श्श्श। पेजविक के दरवाज़े दस्तक का जवाब देते हैं: दरवाज़े को तीन बार टैप करें, या K दबाएँ।',
+    footer:'पेजविक एक छोटा-सा काल्पनिक कस्बा है, और यह उसका HTTP 404 पेज है।', credits:'श्रेय और AI जानकारी',
+    soundOff:'आवाज़: बंद', soundOn:'आवाज़: चालू',
+    houses:{home:'टाउन हॉल', about:'पुस्तकालय', projects:'वर्कशॉप', contact:'डाकघर'},
+    lines:['इस कस्बे में, हर पेज का एक घर है।','इस कस्बे में, {rule}।','हर दरवाज़ा ठीक-ठीक जानता है कि वह कहाँ रहता है।','सिवाय एक के।','यह दरवाज़ा अभी-अभी {path} से आया है।','यहाँ तक आने के लिए यह {n} गलियाँ चला।','यहाँ किसी ने वह पता कभी नहीं सुना।','क्या आप इसे घर ढूँढने में मदद करेंगे?'],
+    end:'इस कस्बे में, कोई खोया नहीं रहता।',
+    rules:['रोटी की कीमत तारीफ़ से चुकाई जाती है','बारिश ऊपर की ओर होती है','मेयर एक बिल्ली है, और कोई सवाल नहीं करता','घंटाघर उल्टा गिनता है, बस शिष्टाचार में','खोई चीज़ों को लौटाने से पहले एक कप चाय मिलती है','कबूतर डाक पहुँचाते हैं, पर हमेशा ग़लत घर पर','सोमवार को सब फुसफुसाते हैं ताकि घर देर तक सो सकें','स्ट्रीटलाइटें शर्मीली हैं, नज़र हटाओ तभी जलती हैं'],
+    doorHi:'नमस्ते। मैं {path} वाला दरवाज़ा हूँ। मेरे लिए एक घर चुनेंगे?',
+    wrong:'{house} के पास पहले से एक दरवाज़ा है। वह विनम्रता से मना करता है।', visit:'फिर भी {house} देखें',
+    fit:'क्लिक। फिट हो गया। {house} में ठीक एक दरवाज़े की जगह खाली थी।', fitHome:'क्लिक। टाउन हॉल हर लावारिस दरवाज़े को रख लेता है।',
+    inside:'अंदर जाएँ: {route}', reset:'दरवाज़े को वापस लाएँ',
+    doorAria:'{path} से आया खोया दरवाज़ा। नमस्ते कहने के लिए दबाएँ।', houseAria:'{house}, पेज {route}',
+    knock:['खट-खट।','कौन है?','404।','404 कौन?','वही, जो अपना पता भूल गया!'],
+    unknown:'इस पते'
+  },
+  kn: {
+    skip:'ಮನೆಯ ದಾರಿಗೆ ಹೋಗಿ', kicker:'ಪೇಜ್‌ವಿಕ್ ಊರಿನ ಸೂಚನೆ · ದೋಷ 404', h1:'404 · ಈ ವಿಳಾಸದಲ್ಲಿ ಯಾವ ಮನೆಯೂ ಇಲ್ಲ',
+    explain:'ಈ ಸೈಟ್‌ನಲ್ಲಿ {path} ಎಂಬ ಪುಟ ಇಲ್ಲ. ಅದು ಬೇರೆಡೆಗೆ ಹೋಗಿರಬಹುದು, ಅಥವಾ ಲಿಂಕ್‌ನಲ್ಲಿ ತಪ್ಪಿರಬಹುದು.',
+    guess:'ನೀವು {link} ಹುಡುಕುತ್ತಿದ್ದಿರಾ?', home:'ಮುಖಪುಟಕ್ಕೆ ಕರೆದೊಯ್ಯಿ', back:'ಹಿಂದಕ್ಕೆ ಹೋಗಿ',
+    storyLabel:'ಇಲ್ಲಿಯವರೆಗಿನ ಕಥೆ', showAll:'ಎಲ್ಲಾ ತೋರಿಸಿ', replay:'ಮತ್ತೆ',
+    sceneH:'ಕಳೆದುಹೋದ ಬಾಗಿಲಿಗೆ ಮನೆ ಹುಡುಕಲು ಸಹಾಯ ಮಾಡಿ', sceneHelp:'ಬಾಗಿಲಿಗೆ ಒಂದು ಮನೆ ಆಯ್ಕೆಮಾಡಿ. Tab ಮತ್ತು Enter ಕೂಡ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
+    hint:'ಶ್ಶ್. ಪೇಜ್‌ವಿಕ್‌ನ ಬಾಗಿಲುಗಳು ತಟ್ಟಿದರೆ ಉತ್ತರಿಸುತ್ತವೆ: ಬಾಗಿಲನ್ನು ಮೂರು ಬಾರಿ ಟ್ಯಾಪ್ ಮಾಡಿ, ಅಥವಾ K ಒತ್ತಿ.',
+    footer:'ಪೇಜ್‌ವಿಕ್ ಒಂದು ಪುಟ್ಟ ಕಾಲ್ಪನಿಕ ಊರು, ಇದು ಅದರ HTTP 404 ಪುಟ.', credits:'ಕೃತಜ್ಞತೆ ಮತ್ತು AI ಮಾಹಿತಿ',
+    soundOff:'ಧ್ವನಿ: ಆಫ್', soundOn:'ಧ್ವನಿ: ಆನ್',
+    houses:{home:'ಟೌನ್ ಹಾಲ್', about:'ಗ್ರಂಥಾಲಯ', projects:'ಕಾರ್ಯಾಗಾರ', contact:'ಅಂಚೆ ಕಚೇರಿ'},
+    lines:['ಈ ಊರಿನಲ್ಲಿ, ಪ್ರತಿ ಪುಟಕ್ಕೂ ಒಂದು ಮನೆ ಇದೆ.','ಈ ಊರಿನಲ್ಲಿ, {rule}.','ಪ್ರತಿ ಬಾಗಿಲಿಗೂ ತಾನು ಎಲ್ಲಿ ವಾಸಿಸುತ್ತೇನೆ ಎಂದು ಸರಿಯಾಗಿ ಗೊತ್ತು.','ಒಂದನ್ನು ಬಿಟ್ಟು.','ಈ ಬಾಗಿಲು ಈಗಷ್ಟೇ {path} ನಿಂದ ಬಂದಿದೆ.','ಇಲ್ಲಿಗೆ ಬರಲು ಅದು {n} ಬೀದಿಗಳನ್ನು ದಾಟಿದೆ.','ಇಲ್ಲಿ ಯಾರೂ ಆ ವಿಳಾಸವನ್ನು ಕೇಳಿಲ್ಲ.','ಇದಕ್ಕೆ ಮನೆ ಹುಡುಕಲು ಸಹಾಯ ಮಾಡುವಿರಾ?'],
+    end:'ಈ ಊರಿನಲ್ಲಿ, ಯಾರೂ ಕಳೆದುಹೋಗಿ ಉಳಿಯುವುದಿಲ್ಲ.',
+    rules:['ಬ್ರೆಡ್‌ಗೆ ಹೊಗಳಿಕೆಯಿಂದ ಹಣ ಕೊಡುತ್ತಾರೆ','ಮಳೆ ಮೇಲಕ್ಕೆ ಬೀಳುತ್ತದೆ','ಮೇಯರ್ ಒಂದು ಬೆಕ್ಕು, ಯಾರೂ ಪ್ರಶ್ನಿಸುವುದಿಲ್ಲ','ಗಡಿಯಾರ ಗೋಪುರ ಸೌಜನ್ಯಕ್ಕಾಗಿ ಹಿಮ್ಮುಖವಾಗಿ ಎಣಿಸುತ್ತದೆ','ಕಳೆದುಹೋದ ವಸ್ತುಗಳಿಗೆ ಹಿಂತಿರುಗಿಸುವ ಮೊದಲು ಒಂದು ಕಪ್ ಚಹಾ ಕೊಡುತ್ತಾರೆ','ಪಾರಿವಾಳಗಳು ಅಂಚೆ ತಲುಪಿಸುತ್ತವೆ, ಆದರೆ ತಪ್ಪು ಮನೆಗೆ ಮಾತ್ರ','ಮನೆಗಳು ತಡವಾಗಿ ಏಳಲಿ ಎಂದು ಸೋಮವಾರ ಎಲ್ಲರೂ ಪಿಸುಗುಟ್ಟುತ್ತಾರೆ','ಬೀದಿ ದೀಪಗಳು ನಾಚಿಕೆ ಸ್ವಭಾವದವು, ನೀವು ಬೇರೆಡೆ ನೋಡಿದಾಗ ಮಾತ್ರ ಉರಿಯುತ್ತವೆ'],
+    doorHi:'ನಮಸ್ಕಾರ. ನಾನು {path} ನಿಂದ ಬಂದ ಬಾಗಿಲು. ನನಗೊಂದು ಮನೆ ಆರಿಸುವಿರಾ?',
+    wrong:'{house}: ಇಲ್ಲಿ ಈಗಾಗಲೇ ಒಂದು ಬಾಗಿಲಿದೆ. ಅದು ವಿನಯದಿಂದ ನಿರಾಕರಿಸುತ್ತದೆ.', visit:'ಆದರೂ ಭೇಟಿ ನೀಡಿ: {house}',
+    fit:'ಕ್ಲಿಕ್. ಸರಿಯಾಗಿ ಹೊಂದಿತು. {house}: ಇಲ್ಲಿ ಒಂದು ಬಾಗಿಲಿನ ಜಾಗ ಖಾಲಿ ಇತ್ತು.', fitHome:'ಕ್ಲಿಕ್. ಯಾರಿಗೂ ಸೇರದ ಪ್ರತಿ ಬಾಗಿಲನ್ನು ಟೌನ್ ಹಾಲ್ ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ.',
+    inside:'ಒಳಗೆ ಹೋಗಿ: {route}', reset:'ಬಾಗಿಲನ್ನು ಹಿಂದಕ್ಕೆ ಕರೆತನ್ನಿ',
+    doorAria:'{path} ನಿಂದ ಬಂದ ಕಳೆದುಹೋದ ಬಾಗಿಲು. ನಮಸ್ಕಾರ ಹೇಳಲು ಒತ್ತಿ.', houseAria:'{house}, ಪುಟ {route}',
+    knock:['ಟಕ್ ಟಕ್.','ಯಾರು?','404.','404 ಯಾರು?','ತನ್ನ ವಿಳಾಸ ಮರೆತವನು!'],
+    unknown:'ಈ ವಿಳಾಸ'
+  }
+};
+
+/* ---------- the real houses (real routes on this site) ---------- */
+const HOUSES = {
+  home:     { route:'/',          words:['home','index','start','main','welcome','town','hall'] },
+  about:    { route:'/about/',    words:['about','team','library','story','info','profile'] },
+  projects: { route:'/projects/', words:['projects','project','work','works','portfolio','blog','posts','workshop','build','code'] },
+  contact:  { route:'/contact/',  words:['contact','mail','email','hire','hello','office','credits','reach'] }
+};
+const VISUAL_RULES = { 1:'rule-rain', 2:'rule-cat', 3:'rule-clock' };
+
+/* ---------- read the broken address ---------- */
+const $ = s => document.querySelector(s);
+const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+const motionOK = () => !reduceMQ.matches;
+
+let path = location.pathname;
+try { path = decodeURIComponent(path); } catch (e) { /* keep raw path if it is not valid percent-encoding */ }
+const shownPath = path.length > 42 ? path.slice(0, 40) + '…' : path;
+const depth = path.split('/').filter(Boolean).length;
+
+function fnv(s) { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const H = fnv(path.toLowerCase());
+const ruleIndex = H % 8;
+
+/* optimal-string-alignment distance: counts a swapped pair ("abuot") as one edit */
+function osa(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[a.length][b.length];
+}
+function guessHouse(p) {
+  const tokens = p.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  let best = null;
+  for (const [id, h] of Object.entries(HOUSES)) for (const w of h.words) for (const t of tokens) {
+    const allowed = w.length <= 5 ? 1 : 2;
+    const dist = t.includes(w) ? 0 : osa(t, w);
+    if (dist <= allowed && (!best || dist / w.length < best.score)) best = { id, score: dist / w.length };
+  }
+  return best ? best.id : null;
+}
+const guessed = guessHouse(path);
+const target = guessed || 'home';
+
+/* ---------- per-address door ---------- */
+const DOOR_COLOURS = ['#b87579', '#d9906b', '#8fb89c', '#8ea3c9'];
+const doorColour = DOOR_COLOURS[(H >>> 4) % 4];
+const doorEl = $('#door');
+doorEl.style.setProperty('--door', doorColour);
+$('#doorShape').setAttribute('fill', doorColour);
+if ((H >>> 8) & 1) $('#doorShape').setAttribute('d', 'M3 62 V8 a4 4 0 0 1 4 -4 H39 a4 4 0 0 1 4 4 V62 Z');
+$('#plaque').textContent = shownPath;
+const stage = $('#stage');
+if (VISUAL_RULES[ruleIndex]) stage.classList.add(VISUAL_RULES[ruleIndex]);
+const rain = $('#rain');
+for (let i = 0; i < 16; i++) {
+  const drop = document.createElement('i');
+  drop.style.left = (4 + i * 6) + '%';
+  drop.style.animationDelay = (-(i * 37) % 26) / 10 + 's';
+  drop.style.setProperty('--y', (10 + (i * 53) % 70) + '%');
+  rain.append(drop);
+}
+
+/* ---------- language ---------- */
+let lang = 'en';
+try { lang = localStorage.getItem('pagewick-lang') || ''; } catch (e) { lang = ''; }
+if (!T[lang]) lang = (navigator.language || 'en').slice(0, 2);
+if (!T[lang]) lang = 'en';
+const L = () => T[lang];
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+
+/* builds "text {path} text" with the path as a <code> node, never as HTML */
+function withNode(template, key, node) {
+  const frag = document.createDocumentFragment();
+  const [a, b] = template.split('{' + key + '}');
+  frag.append(a, node, b ?? '');
+  return frag;
+}
+function codeNode(text) { const c = document.createElement('code'); c.textContent = text; return c; }
+
+function narration() {
+  const l = L();
+  const out = [l.lines[0], fill(l.lines[1], { rule: l.rules[ruleIndex] }), l.lines[2], l.lines[3],
+               { tpl: l.lines[4] }];
+  if (depth > 1) out.push(fill(l.lines[5], { n: depth }));
+  out.push(l.lines[6], l.lines[7]);
+  return out;
+}
+
+function renderStatic() {
+  const l = L();
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = l[el.dataset.t]; });
+  document.querySelectorAll('[data-house]').forEach(el => { el.textContent = l.houses[el.dataset.house]; });
+  document.querySelectorAll('.house').forEach(b => {
+    b.setAttribute('aria-label', fill(l.houseAria, { house: l.houses[b.dataset.id], route: HOUSES[b.dataset.id].route }));
+  });
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  $('#sound span').textContent = soundOn ? l.soundOn : l.soundOff;
+  doorEl.setAttribute('aria-label', fill(l.doorAria, { path: shownPath }));
+  const ex = $('#explain'); ex.replaceChildren(withNode(l.explain, 'path', codeNode(shownPath)));
+  const g = $('#guess');
+  if (guessed && guessed !== 'home') {
+    const a = document.createElement('a'); a.href = HOUSES[guessed].route;
+    a.textContent = HOUSES[guessed].route + ' (' + l.houses[guessed] + ')';
+    g.replaceChildren(withNode(l.guess, 'link', a)); g.hidden = false;
+  } else g.hidden = true;
+  $('#transcript').textContent = narration().map(x => typeof x === 'string' ? x : fill(x.tpl, { path: shownPath })).join(' ');
+}
+
+/* ---------- "In this town" captions ---------- */
+const linesEl = $('#lines');
+let capTimer = null, capIndex = 0;
+function lineNode(item) {
+  const li = document.createElement('li');
+  if (typeof item === 'string') li.textContent = item;
+  else li.append(withNode(item.tpl, 'path', codeNode(shownPath)));
+  return li;
+}
+function showAll() {
+  clearTimeout(capTimer);
+  const items = narration();
+  linesEl.replaceChildren(...items.map(lineNode));
+  if (resolved) linesEl.append(lineNode(L().end));
+  capIndex = items.length;
+}
+function playCaptions() {
+  clearTimeout(capTimer);
+  linesEl.replaceChildren();
+  capIndex = 0;
+  if (!motionOK()) { showAll(); return; }
+  const items = narration();
+  const step = () => {
+    const li = lineNode(items[capIndex]); li.classList.add('pop'); linesEl.append(li);
+    tone(587 + capIndex * 40, 0.25, 'triangle', 0.03);
+    capIndex++;
+    if (capIndex < items.length) capTimer = setTimeout(step, capIndex === 3 ? 1500 : 2100);
+    else if (resolved) linesEl.append(lineNode(L().end));
+  };
+  step();
+}
+$('#showAll').addEventListener('click', showAll);
+$('#replay').addEventListener('click', playCaptions);
+
+/* ---------- sound (silent until clicked, Web Audio only, no files) ---------- */
+let soundOn = false, ctx = null, master = null, musicTimer = null;
+function ensureAudio() {
+  if (ctx) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  master = ctx.createGain(); master.gain.value = 0.6; master.connect(ctx.destination);
+}
+function tone(freq, dur, type = 'sine', vol = 0.05, when = 0) {
+  if (!soundOn) return;
+  const t = ctx.currentTime + when, o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(master); o.start(t); o.stop(t + dur + 0.05);
+}
+function knockSound(when = 0) {
+  if (!soundOn) return;
+  const t = ctx.currentTime + when, len = 0.08, buf = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+  const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 220; f.Q.value = 1.2; g.gain.value = 0.9;
+  src.connect(f).connect(g).connect(master); src.start(t);
+}
+const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+function startMusic() {
+  let i = 0;
+  musicTimer = setInterval(() => { if (Math.random() < 0.72) tone(SCALE[(i * 3 + (Math.random() * 3 | 0)) % 6], 1.4, 'triangle', 0.025); i++; }, 560);
+}
+$('#sound').addEventListener('click', () => {
+  soundOn = !soundOn;
+  if (soundOn) { ensureAudio(); ctx.resume(); startMusic(); tone(784, 0.3, 'triangle', 0.05); }
+  else { clearInterval(musicTimer); ctx.suspend(); }
+  $('#sound').setAttribute('aria-pressed', String(soundOn));
+  $('#waves').setAttribute('opacity', soundOn ? '1' : '.25');
+  $('#sound span').textContent = soundOn ? L().soundOn : L().soundOff;
+});
+
+/* ---------- the door walks ---------- */
+const bubble = $('#bubble');
+let state = { at: null, inside: false }, resolved = false, busy = false;
+
+function rel(el) { const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }; }
+function restingSpot() { const road = $('#road'); return { x: road.clientWidth / 2 - doorEl.offsetWidth / 2, y: 0 }; }
+function place() {
+  const base = restingSpot();
+  if (!state.at) { doorEl.style.transform = `translate(${base.x}px, 0)`; return; }
+  const house = document.querySelector(`.house[data-id="${state.at}"]`);
+  const hr = rel(house.querySelector('svg'));
+  const x = hr.x + hr.w / 2 - doorEl.offsetWidth / 2;
+  if (!state.inside) { doorEl.style.transform = `translate(${x}px, 0)`; return; }
+  const dw = rel(house.querySelector('.doorway'));
+  const roadTop = rel($('#road')).y + doorEl.offsetTop;
+  const scale = dw.h / doorEl.offsetHeight;
+  const dx = dw.x + dw.w / 2 - doorEl.offsetWidth / 2;
+  const dy = (dw.y + dw.h) - (roadTop + doorEl.offsetHeight);
+  doorEl.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+}
+const wait = ms => new Promise(r => setTimeout(r, motionOK() ? ms : 0));
+
+function say(nodes) { bubble.replaceChildren(...nodes); }
+function p(content) { const el = document.createElement('p'); el.append(content); return el; }
+function linkBtn(text, href, primary) { const a = document.createElement('a'); a.className = 'btn' + (primary ? ' primary' : ''); a.href = href; a.textContent = text; return a; }
+function plainBtn(text, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = text; b.addEventListener('click', fn); return b; }
+function row(...els) { const d = document.createElement('div'); d.className = 'row'; d.append(...els); return d; }
+
+async function walkTo(id) {
+  if (busy) return;
+  busy = true;
+  const l = L(), houseName = l.houses[id], house = document.querySelector(`.house[data-id="${id}"]`);
+  document.querySelectorAll('.house').forEach(h => h.classList.remove('lit', 'nope'));
+  if (state.inside) { state.inside = false; place(); await wait(500); }
+  state.at = id;
+  doorEl.classList.add('walking');
+  const steps = setInterval(() => tone(330, 0.06, 'square', 0.015), 220);
+  place();
+  await wait(900);
+  clearInterval(steps);
+  doorEl.classList.remove('walking');
+  if (id === target) {
+    state.inside = true; place();
+    await wait(650);
+    doorEl.classList.add('inside'); house.classList.add('lit'); resolved = true;
+    tone(784, 0.5, 'triangle', 0.06); tone(1046.5, 0.8, 'triangle', 0.05, 0.12);
+    const go = linkBtn(fill(l.inside, { route: HOUSES[id].route }), HOUSES[id].route, true);
+    const stamp = document.createElement('span'); stamp.className = 'housed'; stamp.setAttribute('aria-hidden', 'true');
+    stamp.append('HOUSED'); const d = document.createElement('small'); d.textContent = new Date().toLocaleDateString('en-GB'); stamp.append(d);
+    say([stamp, p(id === 'home' && !guessed ? l.fitHome : fill(l.fit, { house: houseName })), p(l.end),
+         row(go, plainBtn(l.reset, reset))]);
+    if (capIndex >= narration().length && !linesEl.textContent.includes(l.end)) linesEl.append(lineNode(l.end));
+    go.focus();
+  } else {
+    house.classList.add('nope'); knockSound(); knockSound(0.15); tone(196, 0.3, 'sine', 0.04, 0.3);
+    say([p(fill(l.wrong, { house: houseName })), row(linkBtn(fill(l.visit, { house: houseName }), HOUSES[id].route, false))]);
+  }
+  busy = false;
+}
+function reset() {
+  state = { at: null, inside: false };
+  doorEl.classList.remove('inside');
+  document.querySelectorAll('.house').forEach(h => h.classList.remove('lit', 'nope'));
+  place(); bubble.replaceChildren(); doorEl.focus();
+}
+document.querySelectorAll('.house').forEach(b => b.addEventListener('click', () => walkTo(b.dataset.id)));
+addEventListener('resize', () => { doorEl.style.transition = 'none'; place(); doorEl.offsetWidth; doorEl.style.transition = ''; });
+
+/* ---------- the secret: knock three times ---------- */
+let taps = [], knocking = false;
+async function knockKnock() {
+  if (knocking) return;
+  knocking = true;
+  const k = L().knock, ps = [];
+  bubble.replaceChildren();
+  for (let i = 0; i < k.length; i++) {
+    if (i === 0) { knockSound(); knockSound(0.18); }
+    doorEl.classList.remove('hop'); doorEl.offsetWidth; doorEl.classList.add('hop');
+    const el = p(k[i]); if (i % 2) el.style.textAlign = 'right';
+    ps.push(el); bubble.append(el);
+    await wait(900);
+  }
+  tone(523, 0.3, 'triangle', 0.05); tone(659, 0.3, 'triangle', 0.05, 0.12); tone(784, 0.5, 'triangle', 0.05, 0.24);
+  knocking = false;
+}
+doorEl.addEventListener('click', () => {
+  const now = Date.now();
+  taps = taps.filter(t => now - t < 1200); taps.push(now);
+  if (taps.length >= 3) { taps = []; knockKnock(); return; }
+  if (!state.at && taps.length === 1 && !knocking) {
+    doorEl.classList.remove('hop'); doorEl.offsetWidth; doorEl.classList.add('hop');
+    say([p(withNode(L().doorHi, 'path', codeNode(shownPath)))]);
+  }
+});
+addEventListener('keydown', e => {
+  if ((e.key === 'k' || e.key === 'K') && !e.ctrlKey && !e.metaKey && !e.altKey) knockKnock();
+});
+
+/* ---------- escape routes ---------- */
+const back = $('#back');
+if (history.length > 1 && document.referrer) back.hidden = false;
+back.addEventListener('click', () => history.back());
+
+/* ---------- language switching ---------- */
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.lang;
+  try { localStorage.setItem('pagewick-lang', lang); } catch (e) { /* storage blocked: language just won't persist */ }
+  renderStatic(); showAll();
+  if (state.at) bubble.replaceChildren();
+}));
+
+/* ---------- start ---------- */
+renderStatic();
+place();
+playCaptions();
+
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register('/sw.js').catch(err => console.warn('Offline mode unavailable:', err.message));
+}
+})();
+</script>
+</body>
+</html>

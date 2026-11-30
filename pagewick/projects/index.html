@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop · Pagewick</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/town.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Pagewick</a>
+  <nav aria-label="Houses"><a href="/about/">Library</a><a href="/projects/" aria-current="page">Workshop</a><a href="/contact/">Post Office</a></nav>
+</header>
+<main>
+  <p class="kicker">Workshop · /projects/</p>
+  <h1>How the town was built</h1>
+  <h2>No framework, no build step</h2>
+  <p>Plain HTML, CSS and JavaScript. The whole 404 experience lives in one self-contained <code>404.html</code>: inline SVG drawings, inline styles, inline script, system fonts and synthesised sound. It has no external requests, so it loads fast on a slow connection and works at any URL depth.</p>
+  <h2>A real 404</h2>
+  <p>The host serves <code>404.html</code> with status <code>404</code> for any path that doesn't match a file. There's no SPA rewrite and no redirect.</p>
+  <h2>The door knows the way back</h2>
+  <p>The broken path is split into words and compared against each house's vocabulary with an edit-distance check, so <code>/abuot</code> or <code>/my-portfolio</code> still point to the right house.</p>
+  <h2>Offline</h2>
+  <p>A small service worker passes every navigation to the network untouched, so status codes are never changed. Only when the network is gone does it show the cached 404 page, still with status 404.</p>
+</main>
+<footer><a href="/">Back to the Town Hall</a></footer>
+</body>
+</html>
