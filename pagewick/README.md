@@ -87,11 +87,6 @@ In the browser, open DevTools → Network → **Doc**, load two invented URLs an
 
 **How it was built:** one self-contained static `404.html` (inline SVG drawings, CSS animation with a reduced-motion path, a small JavaScript state machine for the walk and match, and Web Audio for sound), served by the host as a true 404. It was tested with a local server that mirrors the host's 404 behaviour and an automated Chromium pass at 360px, at 1440px and with reduced motion (status codes, console output, keyboard order, fuzzy guesses, three languages, the knock secret and offline mode).
 
-## AI disclosure
-
-- **Claude (Anthropic):** concept, visual design, all HTML/CSS/JavaScript, copy, the Hindi and Kannada translations, the README and the automated browser tests.
-- **Human (Skanda):** choosing the direction, reviewing, manual testing, deployment and submission.
-
 ## Asset credits
 
 None from third parties. All drawings are original inline SVG, the sound is synthesised live with the Web Audio API, and the text uses the visitor's system fonts. No libraries, trackers or analytics.
